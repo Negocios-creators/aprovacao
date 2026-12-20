@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Aprovação de criativos · Stabile Advogados · Negócios Creators</title>
+<meta name="claude:search" content="Página de aprovação de criativos de anúncios com a marca Negócios Creators. O cliente vê cada criativo e carrossel e toca em Aprovar ou Pedir ajuste, escrevendo o que quer mudar. Fundo creme, topo chocolate, botões verde-sálvia e terracota.">
+<link rel="icon" href="../../marca/icone-32.png">
+<link rel="apple-touch-icon" href="../../marca/icone-180.png">
+<meta property="og:title" content="Aprovação de criativos · Stabile Advogados">
+<meta property="og:description" content="Negócios Creators · Criativos de dezembro/2026">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --creme:#F3EBDF;--papel:#FFFBF5;--choc:#5A3A2E;--choc-escuro:#3F281F;--ink:#3A261E;--muted:#8A6E60;--line:#E2D5C3;
+  --terra:#C8603A;--terra-claro:#F7E3D9;--mostarda:#C99A2E;--mostarda-claro:#F6ECD3;--salvia:#6F8A5B;--salvia-claro:#E6EDDD;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--creme);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.5}
+img{display:block;max-width:100%}
+button{font:inherit}
+.topo{background:var(--choc);color:var(--creme);padding:28px 20px 34px}
+.topo-in{max-width:1120px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px}
+.topo img{width:170px;height:auto}
+.topo .rotulo{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mostarda);font-weight:700;margin:0 0 6px}
+.topo h1{margin:0;font-size:clamp(26px,4.4vw,40px);line-height:1.08;font-weight:800;letter-spacing:-.02em}
+.topo h1 em{font-style:normal;color:var(--mostarda)}
+.topo .lote{margin:6px 0 0;color:#D9C8B8;font-size:15px}
+main{max-width:1120px;margin:0 auto;padding:22px 16px 80px}
+.intro{background:var(--papel);border:1px solid var(--line);border-radius:20px;padding:20px;display:grid;grid-template-columns:1fr minmax(240px,320px);gap:18px;align-items:end;margin-top:-22px;position:relative;box-shadow:0 10px 30px -18px rgba(58,38,30,.35)}
+@media(max-width:720px){.intro{grid-template-columns:1fr}}
+.intro p{margin:0;color:var(--ink)}
+label.campo{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px}
+input[type=text],textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px}
+input[type=text]:focus,textarea:focus{outline:none;border-color:var(--terra);box-shadow:0 0 0 3px var(--terra-claro)}
+.progresso{display:flex;align-items:center;gap:12px;margin:22px 2px 6px;font-weight:600;color:var(--choc)}
+.barra{flex:1;height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.barra i{display:block;height:100%;width:0;background:var(--salvia);border-radius:99px;transition:width .3s}
+.grupo{margin:34px 0 14px;display:flex;align-items:center;gap:12px}
+.grupo h2{margin:0;font-size:22px;font-weight:800;color:var(--choc);letter-spacing:-.01em}
+.grupo::after{content:"";flex:1;height:1px;background:var(--line)}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.card{background:var(--papel);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.card.st-aprovado{border-color:#B9CBA8}
+.card.st-ajuste{border-color:#E8B79F}
+.midia{position:relative;background:#E9DFD1}
+.trilho{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.trilho::-webkit-scrollbar{display:none}
+.trilho img{flex:0 0 100%;width:100%;aspect-ratio:4/5;object-fit:cover;scroll-snap-align:start;cursor:zoom-in}
+.seta{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:0;background:rgba(58,38,30,.72);color:#fff;font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.seta.esq{left:10px}.seta.dir{right:10px}
+.seta:disabled{opacity:0;pointer-events:none}
+.contador{position:absolute;top:10px;right:10px;background:rgba(58,38,30,.78);color:#fff;font-size:12px;font-weight:600;border-radius:99px;padding:3px 10px}
+.pontos{display:flex;justify-content:center;gap:6px;padding:10px 0 0}
+.pontos span{width:7px;height:7px;border-radius:50%;background:var(--line)}
+.pontos span.on{background:var(--choc)}
+.corpo{padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.corpo h3{margin:0;font-size:18px;font-weight:700;color:var(--choc);line-height:1.25}
+.formato{font-size:13px;color:var(--muted);margin-top:-6px}
+.acoes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}
+.btn{border:1.5px solid transparent;border-radius:12px;padding:12px 10px;font-weight:700;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.btn-ok{background:var(--salvia);color:#fff}
+.btn-ok:hover{background:#5E7A4C}
+.btn-aj{background:#fff;color:var(--terra);border-color:var(--terra)}
+.btn-aj:hover,.btn-aj[aria-expanded=true]{background:var(--terra-claro)}
+.btn-env{background:var(--terra);color:#fff;width:100%}
+.btn:disabled{opacity:.55;cursor:wait}
+.ajuste{display:flex;flex-direction:column;gap:8px}
+.ajuste textarea{min-height:96px;resize:vertical}
+.status{border-radius:12px;padding:10px 12px;font-size:14px}
+.status b{display:block;font-size:15px}
+.status.ok{background:var(--salvia-claro);color:#3E5730}
+.status.aj{background:var(--terra-claro);color:#8A3A1C}
+.status .texto{white-space:pre-wrap;margin-top:4px;color:var(--ink)}
+.mudar{background:none;border:0;padding:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:13px;margin-top:6px}
+.erro{color:#A3301A;font-size:14px;margin:0}
+.aviso-previa{background:var(--mostarda-claro);border:1px dashed var(--mostarda);color:#6B5112;border-radius:12px;padding:10px 14px;font-size:14px;margin:16px 0 0}
+.fim{margin:40px auto 0;max-width:620px;text-align:center;background:var(--choc);color:var(--creme);border-radius:20px;padding:26px 22px}
+.fim h2{margin:0 0 6px;font-size:24px}
+.fim p{margin:0;color:#E4D6C8}
+.rodape{max-width:1120px;margin:0 auto;padding:0 16px 40px;display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13px}
+.rodape img{width:92px;height:auto}
+.zoom{position:fixed;inset:0;background:rgba(30,18,12,.92);z-index:30;display:grid;place-items:center;padding:16px;cursor:zoom-out}
+.zoom img{max-height:94vh;max-width:100%;border-radius:12px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--choc);color:var(--creme);padding:11px 18px;border-radius:99px;font-weight:600;font-size:14px;z-index:40;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="topo-in">
+    <div>
+      <p class="rotulo">Aprovação de criativos</p>
+      <h1>Stabile Advogados</h1>
+      <p class="lote">Criativos de dezembro/2026 · 12 criativos</p>
+    </div>
+    <img src="../../marca/logo-clara.png" alt="Negócios Creators">
+  </div>
+</header>
+
+<main>
+  <section class="intro">
+    <p id="intro"></p>
+    <div>
+      <label class="campo" for="nome">Seu nome</label>
+      <input type="text" id="nome" autocomplete="name" placeholder="Para sabermos quem aprovou">
+    </div>
+  </section>
+  <p class="aviso-previa" id="aviso-previa" hidden>Esta é uma prévia. Aqui as respostas não ficam salvas; no endereço publicado elas ficam.</p>
+
+  <div class="progresso" aria-live="polite"><span id="prog-txt">0 de 12 respondidos</span><div class="barra"><i id="prog-bar"></i></div></div>
+
+  <div id="lista"></div>
+
+  <section class="fim" id="fim" hidden>
+    <h2>Tudo respondido, obrigada!</h2>
+    <p>Suas respostas já chegaram para a equipe da Negócios Creators. Se mudar de ideia em algum criativo, é só tocar em Mudar resposta.</p>
+  </section>
+</main>
+
+<footer class="rodape">
+  <img src="../../marca/logo-escura.png" alt="">
+  <span>Negócios Creators · tráfego pago, conteúdo e criadores</span>
+</footer>
+
+<script id="dados" type="application/json">{"cliente": "Stabile Advogados", "cliente_slug": "stabile", "lote": "Criativos de dezembro/2026", "lote_slug": "dezembro-2026", "intro": "Aqui estão os criativos dos anúncios de BPC/LOAS e auxílio-acidente. Em cada um, toque em Aprovar ou em Pedir ajuste. Sua resposta fica salva na hora e chega direto para a gente.", "grupos": [{"nome": "BPC/LOAS", "criativos": [{"id": "bpc-1", "grupo": "BPC/LOAS", "titulo": "BPC 1 · Transtornos mentais", "formato": "Feed 4:5", "imagens": ["img/bpc-1-01.jpg"]}, {"id": "bpc-2", "grupo": "BPC/LOAS", "titulo": "BPC 2 · Autismo e deficiência intelectual", "formato": "Feed 4:5", "imagens": ["img/bpc-2-01.jpg"]}, {"id": "bpc-3", "grupo": "BPC/LOAS", "titulo": "BPC 3 · Câncer", "formato": "Feed 4:5", "imagens": ["img/bpc-3-01.jpg"]}, {"id": "bpc-4", "grupo": "BPC/LOAS", "titulo": "BPC 4 · Sequelas neurológicas", "formato": "Feed 4:5", "imagens": ["img/bpc-4-01.jpg"]}, {"id": "bpc-5", "grupo": "BPC/LOAS", "titulo": "BPC 5 · Deficiência visual ou auditiva", "formato": "Feed 4:5", "imagens": ["img/bpc-5-01.jpg"]}, {"id": "bpc-6", "grupo": "BPC/LOAS", "titulo": "BPC 6 · HIV", "formato": "Feed 4:5", "imagens": ["img/bpc-6-01.jpg"]}, {"id": "bpc-7", "grupo": "BPC/LOAS", "titulo": "BPC 7 · Fibromialgia", "formato": "Feed 4:5", "imagens": ["img/bpc-7-01.jpg"]}]}, {"nome": "Auxílio-acidente", "criativos": [{"id": "aux-industria", "grupo": "Auxílio-acidente", "titulo": "Indústria", "formato": "Carrossel · 6 cards", "imagens": ["img/aux-industria-01.jpg", "img/aux-industria-02.jpg", "img/aux-industria-03.jpg", "img/aux-industria-04.jpg", "img/aux-industria-05.jpg", "img/aux-industria-06.jpg"]}, {"id": "aux-motorista", "grupo": "Auxílio-acidente", "titulo": "Motorista", "formato": "Carrossel · 6 cards", "imagens": ["img/aux-motorista-01.jpg", "img/aux-motorista-02.jpg", "img/aux-motorista-03.jpg", "img/aux-motorista-04.jpg", "img/aux-motorista-05.jpg", "img/aux-motorista-06.jpg"]}, {"id": "aux-frigorifico", "grupo": "Auxílio-acidente", "titulo": "Frigorífico", "formato": "Feed 4:5", "imagens": ["img/aux-frigorifico-01.jpg"]}, {"id": "aux-mineracao", "grupo": "Auxílio-acidente", "titulo": "Mineração e siderurgia", "formato": "Feed 4:5", "imagens": ["img/aux-mineracao-01.jpg"]}, {"id": "aux-construcao", "grupo": "Auxílio-acidente", "titulo": "Construção civil e eletricista", "formato": "Feed 4:5", "imagens": ["img/aux-construcao-01.jpg"]}]}]}</script>
+<script>
+(function () {
+  const D = JSON.parse(document.getElementById("dados").textContent);
+  const host = location.hostname;
+  const SALVA_DE_VERDADE = /(^|\.)negocioscreators\.com$/.test(host) || /\.github\.io$/.test(host);
+  const NC_URL = "https://ldwrkqlpigjnbulfxsbh.supabase.co";
+  const NC_KEY = "sb_publishable_lY-olbrferdwg4fbm7op_w_9M5IymY1";
+  const sb = SALVA_DE_VERDADE && window.supabase ? window.supabase.createClient(NC_URL, NC_KEY, { auth: { persistSession: false } }) : null;
+  const CHAVE = "nc-aprovacao:" + D.cliente_slug + "/" + D.lote_slug;
+  const ls = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+  let estado = {};
+  try { estado = JSON.parse(ls.get(CHAVE) || "{}") || {}; } catch (e) { estado = {}; }
+  const $ = (s, r) => (r || document).querySelector(s);
+  const el = (tag, attrs, ...kids) => {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (v == null || v === false) continue;
+      if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+      else if (k === "class") e.className = v;
+      else e.setAttribute(k, v === true ? "" : v);
+    }
+    for (const k of kids.flat()) if (k != null) e.append(k.nodeType ? k : document.createTextNode(k));
+    return e;
+  };
+
+  $("#intro").textContent = D.intro;
+  if (!SALVA_DE_VERDADE) $("#aviso-previa").hidden = false;
+  const nome = $("#nome");
+  nome.value = ls.get("nc-aprovacao:nome") || "";
+  nome.addEventListener("input", () => ls.set("nc-aprovacao:nome", nome.value.trim()));
+
+  const todos = D.grupos.flatMap(g => g.criativos);
+
+  function toast(msg) {
+    const t = el("div", { class: "toast", role: "status" }, msg);
+    document.body.append(t);
+    setTimeout(() => t.remove(), 2600);
+  }
+
+  function progresso() {
+    const n = todos.filter(c => estado[c.id]).length;
+    $("#prog-txt").textContent = n + " de " + todos.length + " respondidos";
+    $("#prog-bar").style.width = (100 * n / todos.length) + "%";
+    $("#fim").hidden = n !== todos.length;
+  }
+
+  async function enviar(c, decisao, ajuste) {
+    const quem = nome.value.trim();
+    const agora = new Date();
+    const quando = agora.toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
+    const linha = {
+      cliente: D.cliente,
+      cliente_slug: D.cliente_slug,
+      lote: D.lote,
+      lote_slug: D.lote_slug,
+      grupo: c.grupo,
+      criativo: c.titulo,
+      criativo_id: c.id,
+      decisao: decisao,
+      ajuste: ajuste || null,
+      nome: quem || null,
+      pagina: location.href.split("#")[0].slice(0, 300)
+    };
+    if (SALVA_DE_VERDADE) {
+      if (!sb) throw new Error("sem conexão");
+      const { error } = await sb.from("nc_aprovacoes").insert(linha);
+      if (error) throw error;
+    } else {
+      await new Promise(r => setTimeout(r, 350));
+    }
+    estado[c.id] = { decisao, ajuste: ajuste || "", nome: quem, quando };
+    ls.set(CHAVE, JSON.stringify(estado));
+  }
+
+  function zoom(src, alt) {
+    const z = el("div", { class: "zoom", role: "dialog", "aria-label": "Imagem ampliada", onclick: () => z.remove() }, el("img", { src, alt }));
+    const fecha = (e) => { if (e.key === "Escape") { z.remove(); document.removeEventListener("keydown", fecha); } };
+    document.addEventListener("keydown", fecha);
+    document.body.append(z);
+  }
+
+  function midia(c) {
+    const trilho = el("div", { class: "trilho", tabindex: "0", "aria-label": c.titulo });
+    c.imagens.forEach((src, i) => trilho.append(el("img", {
+      src, loading: i === 0 ? "eager" : "lazy",
+      alt: c.titulo + (c.imagens.length > 1 ? " · card " + (i + 1) + " de " + c.imagens.length : ""),
+      onclick: () => zoom(src, c.titulo)
+    })));
+    const box = el("div", { class: "midia" }, trilho);
+    if (c.imagens.length > 1) {
+      const cont = el("span", { class: "contador" }, "1/" + c.imagens.length);
+      const esq = el("button", { class: "seta esq", type: "button", "aria-label": "Card anterior", disabled: true, onclick: () => ir(-1) }, "‹");
+      const dir = el("button", { class: "seta dir", type: "button", "aria-label": "Próximo card", onclick: () => ir(1) }, "›");
+      const pontos = el("div", { class: "pontos", "aria-hidden": "true" }, c.imagens.map((_, i) => el("span", { class: i === 0 ? "on" : null })));
+      function atual() { return Math.round(trilho.scrollLeft / trilho.clientWidth); }
+      function ir(d) { trilho.scrollTo({ left: (atual() + d) * trilho.clientWidth, behavior: "smooth" }); }
+      trilho.addEventListener("scroll", () => {
+        const i = atual();
+        cont.textContent = (i + 1) + "/" + c.imagens.length;
+        esq.disabled = i === 0; dir.disabled = i === c.imagens.length - 1;
+        [...pontos.children].forEach((p, j) => p.classList.toggle("on", j === i));
+      }, { passive: true });
+      box.append(cont, esq, dir);
+      return [box, pontos];
+    }
+    return [box];
+  }
+
+  function card(c) {
+    const art = el("article", { class: "card", id: c.id });
+    const area = el("div", { class: "area" });
+    function desenha() {
+      const st = estado[c.id];
+      art.classList.toggle("st-aprovado", st && st.decisao === "Aprovado");
+      art.classList.toggle("st-ajuste", st && st.decisao !== "Aprovado");
+      area.replaceChildren();
+      if (st) {
+        const ok = st.decisao === "Aprovado";
+        area.append(el("div", { class: "status " + (ok ? "ok" : "aj") },
+          el("b", {}, ok ? "✓ Aprovado" : "Ajuste pedido"),
+          (st.nome ? st.nome + " · " : "") + st.quando,
+          st.ajuste ? el("div", { class: "texto" }, st.ajuste) : null),
+          el("button", { class: "mudar", type: "button", onclick: () => { delete estado[c.id]; ls.set(CHAVE, JSON.stringify(estado)); desenha(); progresso(); } }, "Mudar resposta"));
+        return;
+      }
+      const erro = el("p", { class: "erro", role: "alert", hidden: true });
+      const txt = el("textarea", { id: "aj-" + c.id, placeholder: "Conte o que você quer mudar neste criativo (texto, foto, cor, card…)" });
+      const envia = el("button", { class: "btn btn-env", type: "button" }, "Enviar pedido de ajuste");
+      const caixa = el("div", { class: "ajuste", hidden: true },
+        el("label", { class: "sr", for: "aj-" + c.id }, "O que você quer mudar"), txt, envia);
+      const aprova = el("button", { class: "btn btn-ok", type: "button" }, "✓ Aprovar");
+      const pede = el("button", { class: "btn btn-aj", type: "button", "aria-expanded": "false" }, "Pedir ajuste");
+      async function manda(decisao, ajuste, botao) {
+        erro.hidden = true; botao.disabled = true;
+        const antes = botao.textContent; botao.textContent = "Salvando…";
+        try {
+          await enviar(c, decisao, ajuste);
+          toast(decisao === "Aprovado" ? "Aprovado e salvo" : "Pedido de ajuste salvo");
+          desenha(); progresso();
+        } catch (e) {
+          botao.disabled = false; botao.textContent = antes;
+          erro.textContent = "Não deu para salvar agora. Confira a internet e tente de novo.";
+          erro.hidden = false;
+        }
+      }
+      aprova.addEventListener("click", () => manda("Aprovado", "", aprova));
+      pede.addEventListener("click", () => {
+        caixa.hidden = !caixa.hidden;
+        pede.setAttribute("aria-expanded", String(!caixa.hidden));
+        if (!caixa.hidden) txt.focus();
+      });
+      envia.addEventListener("click", () => {
+        const t = txt.value.trim();
+        if (!t) { erro.textContent = "Escreva o que você quer mudar antes de enviar."; erro.hidden = false; txt.focus(); return; }
+        manda("Ajuste solicitado", t, envia);
+      });
+      area.append(el("div", { class: "acoes" }, aprova, pede), caixa, erro);
+    }
+    desenha();
+    art.append(...midia(c), el("div", { class: "corpo" }, el("h3", {}, c.titulo), el("div", { class: "formato" }, c.formato), area));
+    return art;
+  }
+
+  const lista = $("#lista");
+  D.grupos.forEach(g => {
+    lista.append(el("div", { class: "grupo" }, el("h2", {}, g.nome)), el("div", { class: "grade" }, g.criativos.map(card)));
+  });
+  progresso();
+})();
+</script>
+</body>
+</html>

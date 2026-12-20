@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Respostas de aprovação · Negócios Creators</title>
+<link rel="icon" href="../marca/icone-32.png">
+<link rel="apple-touch-icon" href="../marca/icone-180.png">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--creme:#F3EBDF;--papel:#FFFBF5;--choc:#5A3A2E;--ink:#3A261E;--muted:#8A6E60;--line:#E2D5C3;--terra:#C8603A;--terra-claro:#F7E3D9;--salvia:#6F8A5B;--salvia-claro:#E6EDDD}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--creme);color:var(--ink);font:16px/1.5 "Bricolage Grotesque",system-ui,sans-serif}
+header{background:var(--choc);color:var(--creme);padding:22px 20px}
+header div{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header img{width:140px}header h1{margin:0;font-size:24px}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+.caixa{background:var(--papel);border:1px solid var(--line);border-radius:18px;padding:18px}
+.login{max-width:420px;margin:30px auto;display:flex;flex-direction:column;gap:10px}
+input,select{width:100%;font:inherit;font-size:16px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;color:var(--ink)}
+.btn{border:0;border-radius:12px;padding:11px 14px;font:inherit;font-weight:700;cursor:pointer;background:var(--terra);color:#fff}
+.link{background:none;border:0;color:var(--terra);text-decoration:underline;cursor:pointer;font:inherit;padding:0}
+.aviso{color:var(--muted);font-size:14px;margin:0}
+.filtros{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.filtros select{width:auto;min-width:240px}
+.cont{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 16px}
+.cont span{background:var(--papel);border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:14px;font-weight:600}
+.lista{display:grid;gap:10px}
+.item{background:var(--papel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px}
+.item h3{margin:0;font-size:16px;color:var(--choc)}
+.item small{color:var(--muted)}
+.tag{border-radius:99px;padding:3px 10px;font-size:13px;font-weight:700;align-self:start;white-space:nowrap}
+.tag.ok{background:var(--salvia-claro);color:#3E5730}.tag.aj{background:var(--terra-claro);color:#8A3A1C}
+.texto{grid-column:1/-1;white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.hist{grid-column:1/-1;font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header><div><h1>Respostas de aprovação</h1><img src="../marca/logo-clara.png" alt="Negócios Creators"></div></header>
+<main id="main"><p class="aviso">Carregando…</p></main>
+<script>
+{
+  const NC_URL = "https://ldwrkqlpigjnbulfxsbh.supabase.co";
+  const NC_KEY = "sb_publishable_lY-olbrferdwg4fbm7op_w_9M5IymY1";
+  const sb = window.supabase.createClient(NC_URL, NC_KEY, { auth: { persistSession: true, detectSessionInUrl: true, flowType: "implicit" } });
+  const main = document.getElementById("main");
+  const el = (tag, attrs, ...kids) => {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (v == null || v === false) continue;
+      if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+      else if (k === "class") e.className = v;
+      else e.setAttribute(k, v === true ? "" : v);
+    }
+    for (const k of kids.flat()) if (k != null) e.append(k.nodeType ? k : document.createTextNode(String(k)));
+    return e;
+  };
+  const dataBR = (iso) => new Date(iso).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+
+  function telaLogin(msg) {
+    const email = el("input", { type: "email", placeholder: "seu e-mail", autocomplete: "email" });
+    const senha = el("input", { type: "password", placeholder: "sua senha", autocomplete: "current-password" });
+    const aviso = el("p", { class: "aviso", role: "status" }, msg || "Entre com o mesmo login da Central.");
+    const form = el("form", { class: "caixa login", onsubmit: async (ev) => {
+      ev.preventDefault();
+      const { error } = await sb.auth.signInWithPassword({ email: email.value.trim(), password: senha.value });
+      if (error) { aviso.textContent = "E-mail ou senha não conferem."; return; }
+      inicia();
+    } }, el("h2", { style: "margin:0" }, "Entrar"), email, senha, el("button", { class: "btn", type: "submit" }, "Entrar"),
+      el("button", { class: "link", type: "button", onclick: async () => {
+        const e = email.value.trim(); if (!e) { aviso.textContent = "Escreva o e-mail primeiro."; return; }
+        const { error } = await sb.auth.signInWithOtp({ email: e, options: { emailRedirectTo: location.origin + location.pathname, shouldCreateUser: false } });
+        aviso.textContent = error ? "Não deu para enviar o link." : "Enviei um link de acesso para o seu e-mail.";
+      } }, "Receber link de acesso por e-mail"), aviso);
+    main.replaceChildren(form);
+  }
+
+  async function inicia() {
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session) return telaLogin();
+    const { data, error } = await sb.from("nc_aprovacoes").select("*").order("criado_em", { ascending: false }).limit(2000);
+    if (error) return telaLogin("Não deu para ler as respostas com este login.");
+    mostra(data || []);
+  }
+
+  function mostra(linhas) {
+    const lotes = [...new Map(linhas.map(l => [l.cliente_slug + "/" + l.lote_slug, l.cliente + " · " + l.lote])).entries()];
+    const sel = el("select", { "aria-label": "Lote" }, lotes.map(([k, v]) => el("option", { value: k }, v)));
+    const alvo = el("div");
+    const sair = el("button", { class: "link", type: "button", onclick: async () => { await sb.auth.signOut(); location.reload(); } }, "Sair");
+    function desenha() {
+      const [cs, ls] = (sel.value || "/").split("/");
+      const doLote = linhas.filter(l => l.cliente_slug === cs && l.lote_slug === ls);
+      const porCriativo = new Map();
+      for (const l of doLote) { if (!porCriativo.has(l.criativo_id)) porCriativo.set(l.criativo_id, []); porCriativo.get(l.criativo_id).push(l); }
+      const atuais = [...porCriativo.values()].map(v => ({ atual: v[0], antes: v.slice(1) }));
+      const ok = atuais.filter(a => a.atual.decisao === "Aprovado").length;
+      atuais.sort((a, b) => (a.atual.decisao === "Aprovado") - (b.atual.decisao === "Aprovado") || (a.atual.grupo || "").localeCompare(b.atual.grupo || "") || a.atual.criativo.localeCompare(b.atual.criativo));
+      alvo.replaceChildren(
+        el("div", { class: "cont" }, el("span", {}, ok + " aprovados"), el("span", {}, (atuais.length - ok) + " com ajuste"), el("span", {}, atuais.length + " respondidos")),
+        el("div", { class: "lista" }, atuais.map(({ atual: a, antes }) => {
+          const aprovado = a.decisao === "Aprovado";
+          return el("article", { class: "item" },
+            el("div", {}, el("h3", {}, (a.grupo ? a.grupo + " · " : "") + a.criativo), el("small", {}, (a.nome || "sem nome") + " · " + dataBR(a.criado_em))),
+            el("span", { class: "tag " + (aprovado ? "ok" : "aj") }, aprovado ? "Aprovado" : "Ajuste"),
+            a.ajuste ? el("div", { class: "texto" }, a.ajuste) : null,
+            antes.length ? el("div", { class: "hist" }, "Antes: " + antes.map(b => b.decisao + " em " + dataBR(b.criado_em)).join(" · ")) : null);
+        })));
+    }
+    sel.addEventListener("change", desenha);
+    main.replaceChildren(lotes.length
+      ? el("div", {}, el("div", { class: "filtros" }, sel, sair), alvo)
+      : el("div", { class: "caixa" }, el("p", { class: "aviso" }, "Ainda não chegou nenhuma resposta."), sair));
+    if (lotes.length) desenha();
+  }
+
+  sb.auth.onAuthStateChange((ev) => { if (ev === "SIGNED_IN") inicia(); });
+  inicia();
+}
+</script>
+</body>
+</html>
